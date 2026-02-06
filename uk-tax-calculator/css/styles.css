@@ -1,0 +1,490 @@
+/**
+ * UK Tax Calculator Styles
+ * Clean, professional design with clear visual hierarchy
+ */
+
+/* CSS Variables for consistent theming */
+:root {
+    --color-primary: #1d4ed8;
+    --color-primary-dark: #1e40af;
+    --color-primary-light: #3b82f6;
+    --color-success: #059669;
+    --color-success-light: #10b981;
+    --color-warning: #d97706;
+    --color-warning-light: #f59e0b;
+    --color-danger: #dc2626;
+    --color-text: #1f2937;
+    --color-text-light: #6b7280;
+    --color-text-muted: #9ca3af;
+    --color-bg: #f3f4f6;
+    --color-white: #ffffff;
+    --color-border: #e5e7eb;
+    --color-border-dark: #d1d5db;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --transition: 150ms ease-in-out;
+}
+
+/* Reset and base styles */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    min-height: 100vh;
+}
+
+/* Container */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: var(--color-text-light);
+    font-size: 1.125rem;
+}
+
+/* Card base */
+.card {
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.card h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--color-border);
+}
+
+/* Input Section */
+.input-section {
+    max-width: 500px;
+    margin: 0 auto 2rem;
+}
+
+.input-group {
+    margin-bottom: 1.25rem;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: var(--color-text);
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.currency-symbol {
+    position: absolute;
+    left: 1rem;
+    color: var(--color-text-light);
+    font-weight: 500;
+    font-size: 1.125rem;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 0.875rem 1rem 0.875rem 2.25rem;
+    font-size: 1.125rem;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.input-wrapper input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+}
+
+.input-wrapper input::placeholder {
+    color: var(--color-text-muted);
+}
+
+/* Remove number input arrows */
+.input-wrapper input::-webkit-outer-spin-button,
+.input-wrapper input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.input-wrapper input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* Primary Button */
+.btn-primary {
+    display: block;
+    width: 100%;
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-white);
+    background-color: var(--color-primary);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color var(--transition), transform var(--transition);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-primary:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.3);
+}
+
+/* Results Section */
+.results-section {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Summary Card */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.summary-item {
+    text-align: center;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg);
+}
+
+.summary-item .label {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.summary-item .value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.summary-item.net {
+    background-color: #ecfdf5;
+    border: 2px solid var(--color-success);
+}
+
+.summary-item.net .value {
+    color: var(--color-success);
+    font-size: 1.75rem;
+}
+
+.summary-item.deductions {
+    background-color: #fef2f2;
+    border: 2px solid var(--color-danger);
+}
+
+.summary-item.deductions .value {
+    color: var(--color-danger);
+}
+
+.sub-values {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+}
+
+/* Rates Card */
+.rates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.rate-box {
+    padding: 1rem;
+    background-color: var(--color-bg);
+    border-radius: var(--radius-md);
+}
+
+.rate-box h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 0.75rem;
+    text-align: center;
+}
+
+.rate-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.rate-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+    background-color: var(--color-white);
+    border-radius: var(--radius-sm);
+}
+
+.rate-item.total {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-weight: 600;
+}
+
+.rate-item.total .rate-label,
+.rate-item.total .rate-value {
+    color: var(--color-white);
+}
+
+.rate-label {
+    color: var(--color-text-light);
+    font-size: 0.875rem;
+}
+
+.rate-value {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.taper-warning {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    background-color: #fffbeb;
+    border: 1px solid var(--color-warning);
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    color: var(--color-warning);
+    line-height: 1.5;
+}
+
+/* Breakdown Tables */
+.breakdown-card {
+    overflow-x: auto;
+}
+
+.allowance-info,
+.ni-info {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    background-color: var(--color-bg);
+    border-radius: var(--radius-sm);
+}
+
+.breakdown-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+}
+
+.breakdown-table th,
+.breakdown-table td {
+    padding: 0.875rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.breakdown-table th {
+    background-color: var(--color-bg);
+    font-weight: 600;
+    color: var(--color-text);
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.breakdown-table th:last-child,
+.breakdown-table td:last-child {
+    text-align: right;
+}
+
+.breakdown-table tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+.breakdown-table tfoot .total-row {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-weight: 600;
+}
+
+.breakdown-table tfoot .total-row td {
+    border-bottom: none;
+}
+
+/* Verification Card */
+.verification-content {
+    font-size: 0.9375rem;
+}
+
+.verification-content p {
+    margin-bottom: 0.75rem;
+}
+
+.verification-content ul {
+    list-style: none;
+    margin-bottom: 1rem;
+}
+
+.verification-content li {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+    position: relative;
+}
+
+.verification-content li::before {
+    content: '\2192';
+    position: absolute;
+    left: 0;
+    color: var(--color-primary);
+}
+
+.verification-content a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.verification-content a:hover {
+    text-decoration: underline;
+}
+
+.disclaimer {
+    padding: 1rem;
+    background-color: #fffbeb;
+    border: 1px solid var(--color-warning-light);
+    border-radius: var(--radius-md);
+    font-size: 0.8125rem;
+    color: var(--color-text-light);
+    line-height: 1.6;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+}
+
+footer p {
+    margin-bottom: 0.25rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .container {
+        padding: 1rem;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .card {
+        padding: 1rem;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-item .value {
+        font-size: 1.25rem;
+    }
+
+    .summary-item.net .value {
+        font-size: 1.5rem;
+    }
+
+    .rates-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .breakdown-table th,
+    .breakdown-table td {
+        padding: 0.625rem 0.5rem;
+        font-size: 0.8125rem;
+    }
+
+    .sub-values {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+}

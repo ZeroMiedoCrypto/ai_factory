@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Income Tax Calculator 2024/25</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>UK Income Tax Calculator</h1>
+            <p class="subtitle">Tax Year 2024/25 (England, Wales & Northern Ireland)</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <section class="input-section card">
+                <h2>Enter Your Income</h2>
+                <div class="input-group">
+                    <label for="salary">Annual Gross Salary</label>
+                    <div class="input-wrapper">
+                        <span class="currency-symbol">£</span>
+                        <input 
+                            type="number" 
+                            id="salary" 
+                            placeholder="e.g. 45000" 
+                            min="0" 
+                            step="100"
+                            aria-label="Annual gross salary in pounds"
+                        >
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="bonus">Annual Bonus (optional)</label>
+                    <div class="input-wrapper">
+                        <span class="currency-symbol">£</span>
+                        <input 
+                            type="number" 
+                            id="bonus" 
+                            placeholder="e.g. 5000" 
+                            min="0" 
+                            step="100"
+                            aria-label="Annual bonus in pounds"
+                        >
+                    </div>
+                </div>
+                
+                <button id="calculateBtn" class="btn-primary">Calculate Tax</button>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results" class="results-section hidden">
+                <!-- Summary Card -->
+                <div class="summary-card card">
+                    <h2>Tax Summary</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item gross">
+                            <span class="label">Gross Income</span>
+                            <span id="grossIncomeDisplay" class="value">£0.00</span>
+                        </div>
+                        <div class="summary-item deductions">
+                            <span class="label">Total Deductions</span>
+                            <span id="totalDeductionsDisplay" class="value">£0.00</span>
+                        </div>
+                        <div class="summary-item net">
+                            <span class="label">Net Take-Home Pay</span>
+                            <span id="netIncomeDisplay" class="value highlight">£0.00</span>
+                            <div class="sub-values">
+                                <span id="monthlyNetDisplay">Monthly: £0.00</span>
+                                <span id="weeklyNetDisplay">Weekly: £0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tax Rates Card -->
+                <div class="rates-card card">
+                    <h2>Tax Rates</h2>
+                    <div class="rates-grid">
+                        <div class="rate-box">
+                            <h3>Marginal Rate</h3>
+                            <div class="rate-details">
+                                <div class="rate-item">
+                                    <span class="rate-label">Income Tax:</span>
+                                    <span id="marginalTaxRate" class="rate-value">0%</span>
+                                </div>
+                                <div class="rate-item">
+                                    <span class="rate-label">National Insurance:</span>
+                                    <span id="marginalNIRate" class="rate-value">0%</span>
+                                </div>
+                                <div class="rate-item total">
+                                    <span class="rate-label">Combined:</span>
+                                    <span id="marginalTotalRate" class="rate-value">0%</span>
+                                </div>
+                            </div>
+                            <p id="taperWarning" class="taper-warning hidden">
+                                ⚠️ Income is in the Personal Allowance taper zone (£100k-£125k). 
+                                Effective marginal tax rate is 60% due to allowance reduction.
+                            </p>
+                        </div>
+                        <div class="rate-box">
+                            <h3>Effective Rate</h3>
+                            <div class="rate-details">
+                                <div class="rate-item">
+                                    <span class="rate-label">Income Tax:</span>
+                                    <span id="effectiveTaxRate" class="rate-value">0%</span>
+                                </div>
+                                <div class="rate-item">
+                                    <span class="rate-label">National Insurance:</span>
+                                    <span id="effectiveNIRate" class="rate-value">0%</span>
+                                </div>
+                                <div class="rate-item total">
+                                    <span class="rate-label">Combined:</span>
+                                    <span id="effectiveTotalRate" class="rate-value">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Income Tax Breakdown -->
+                <div class="breakdown-card card">
+                    <h2>Income Tax Breakdown</h2>
+                    <p class="allowance-info">
+                        Personal Allowance: <strong id="personalAllowanceDisplay">£12,570</strong>
+                        | Taxable Income: <strong id="taxableIncomeDisplay">£0.00</strong>
+                    </p>
+                    <table class="breakdown-table">
+                        <thead>
+                            <tr>
+                                <th>Tax Band</th>
+                                <th>Rate</th>
+                                <th>Income in Band</th>
+                                <th>Tax Due</th>
+                            </tr>
+                        </thead>
+                        <tbody id="incomeTaxBreakdown">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                        <tfoot>
+                            <tr class="total-row">
+                                <td colspan="3">Total Income Tax</td>
+                                <td id="totalIncomeTaxDisplay">£0.00</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- National Insurance Breakdown -->
+                <div class="breakdown-card card">
+                    <h2>National Insurance Breakdown</h2>
+                    <p class="ni-info">
+                        Class 1 Employee Contributions | Primary Threshold: £12,570 | Upper Earnings Limit: £50,270
+                    </p>
+                    <table class="breakdown-table">
+                        <thead>
+                            <tr>
+                                <th>NI Band</th>
+                                <th>Rate</th>
+                                <th>Earnings in Band</th>
+                                <th>NI Due</th>
+                            </tr>
+                        </thead>
+                        <tbody id="niBreakdown">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                        <tfoot>
+                            <tr class="total-row">
+                                <td colspan="3">Total National Insurance</td>
+                                <td id="totalNIDisplay">£0.00</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- Verification Section -->
+                <div class="verification-card card">
+                    <h2>Verify Your Calculations</h2>
+                    <div class="verification-content">
+                        <p>You can verify these calculations using official HMRC tools:</p>
+                        <ul>
+                            <li>
+                                <a href="https://www.gov.uk/estimate-income-tax" target="_blank" rel="noopener">
+                                    HMRC Income Tax Estimator
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.gov.uk/national-insurance-rates-letters" target="_blank" rel="noopener">
+                                    HMRC National Insurance Rates
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="disclaimer">
+                            <strong>Disclaimer:</strong> This calculator provides estimates based on 2024/25 tax rates 
+                            for England, Wales, and Northern Ireland. Scotland has different income tax bands. 
+                            Results are for guidance only and may not reflect your actual tax liability. 
+                            Consult a qualified tax professional for personal tax advice.
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Tax Year 2024/25 | Rates effective from 6 April 2024</p>
+            <p>Built for educational purposes | Not official tax advice</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/constants.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+</html>
